@@ -59,3 +59,16 @@ def add_contact(contacts):
     save_contacts(contacts)
     clear()
     print("Контакт успешно добавлен!")
+
+
+def find_contacts(contacts):
+    clear()
+    query = input("Введите имя или телефон или email: ").strip()
+    found = [c for c in contacts if c["name"] ==
+             query or c["phone"] == query or c["email"] == query]
+    clear()
+    if found:
+        for c in found:
+            print(f"{c['name']} | {c['phone']} | {c['email']}")
+    else:
+        print("Контакт не найден.")
