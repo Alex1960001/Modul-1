@@ -24,3 +24,27 @@ def save_contacts(contacts):
     with open(CONTACTS_FILE, "w", encoding="utf-8") as file:
         for c in contacts:
             file.write(f"{c['name']};{c['phone']};{c['email']}\n")
+
+
+def input_name():
+    while True:
+        name = input("Введите имя: ").strip()
+        if name:
+            return name
+        print("Имя не может быть пустым!")
+
+
+def input_phone():
+    while True:
+        phone = input("Введите телефон (12 цифр): ").strip()
+        if phone.isdigit() and len(phone) == 12:
+            return phone
+        print("Телефон должен содержать только 12 цифр!")
+
+
+def input_email():
+    while True:
+        email = input("Введите email: ").strip()
+        if "@" in email and "." in email:
+            return email
+        print("Неверный формат email!")
