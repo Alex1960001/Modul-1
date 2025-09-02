@@ -18,3 +18,9 @@ def load_contacts():
     except FileNotFoundError:
         pass
     return contacts
+
+
+def save_contacts(contacts):
+    with open(CONTACTS_FILE, "w", encoding="utf-8") as file:
+        for c in contacts:
+            file.write(f"{c['name']};{c['phone']};{c['email']}\n")
