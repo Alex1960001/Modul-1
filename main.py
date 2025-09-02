@@ -72,3 +72,17 @@ def find_contacts(contacts):
             print(f"{c['name']} | {c['phone']} | {c['email']}")
     else:
         print("Контакт не найден.")
+
+
+def delete_contact(contacts):
+    clear()
+    query = input("Введите имя или телефон либо email: ").strip()
+    new_contacts = [c for c in contacts if c["name"]
+                    != query and c["phone"] != query and c["email"] != query]
+    clear()
+    if len(new_contacts) != len(contacts):
+        save_contacts(new_contacts)
+        print("Контакт удалён!")
+    else:
+        print("Контакт не найден.")
+    return new_contacts
