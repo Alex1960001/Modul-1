@@ -104,3 +104,16 @@ def update_contact(contacts):
             return
 
     print("Контакт не найден.")
+
+
+def show_contacts(contacts):
+    clear()
+    if not contacts:
+        print("Список пуст.")
+        return
+    print("Все контакты:")
+    for c in sorted(contacts, key=lambda x: x["name"].lower()):
+        print(f"Имя: {c['name']}")
+        print(f"Телефон: {c['phone']}")
+        print(f"Email: {c['email']}")
+        print("-" * 25)
