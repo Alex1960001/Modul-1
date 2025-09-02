@@ -117,3 +117,43 @@ def show_contacts(contacts):
         print(f"Телефон: {c['phone']}")
         print(f"Email: {c['email']}")
         print("-" * 25)
+
+
+def main():
+    contacts = load_contacts()
+    while True:
+        clear()
+        print("\n Контактная книга")
+        print("1. Добавить контакт")
+        print("2. Найти контакт")
+        print("3. Удалить контакт")
+        print("4. Обновить контакт")
+        print("5. Просмотреть контакты")
+        print("6. Выйти")
+
+        choice = input("Выберите: ")
+
+        if choice == "1":
+            add_contact(contacts)
+        elif choice == "2":
+            find_contacts(contacts)
+        elif choice == "3":
+            contacts = delete_contact(contacts)
+        elif choice == "4":
+            update_contact(contacts)
+        elif choice == "5":
+            show_contacts(contacts)
+        elif choice == "6":
+            clear()
+            print("Программа завершена. До свидания!")
+            break
+        else:
+
+            print("Неверный выбор. Попробуйте снова.")
+
+        input("\nНажмите Enter...")
+        clear()
+
+
+if __name__ == "__main__":
+    main()
