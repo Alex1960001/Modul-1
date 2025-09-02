@@ -48,3 +48,14 @@ def input_email():
         if "@" in email and "." in email:
             return email
         print("Неверный формат email!")
+
+
+def add_contact(contacts):
+    clear()
+    name = input_name()
+    phone = input_phone()
+    email = input_email()
+    contacts.append({"name": name, "phone": phone, "email": email})
+    save_contacts(contacts)
+    clear()
+    print("Контакт успешно добавлен!")
