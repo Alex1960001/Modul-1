@@ -86,3 +86,21 @@ def delete_contact(contacts):
     else:
         print("Контакт не найден.")
     return new_contacts
+
+
+def update_contact(contacts):
+    clear()
+    query = input(
+        "Введите имя, телефон или email контакта для обновления: ").strip()
+    for c in contacts:
+        if c["name"] == query or c["phone"] == query or c["email"] == query:
+            print("Введите новые данные:")
+            c["name"] = input_name()
+            c["phone"] = input_phone()
+            c["email"] = input_email()
+            save_contacts(contacts)
+            clear()
+            print("Контакт обновлён!")
+            return
+
+    print("Контакт не найден.")
